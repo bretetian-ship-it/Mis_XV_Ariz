@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>XV Años Arizbeth</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #000;
+      color: #b78946;
+      background-image: url('FONDO_NEGRO_DORADO.jpg.jpg');
+      background-size: cover;
+      background-position: center;
+      overflow-x: hidden;
+    }
+
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      padding-top: 2rem;
+    }
+
+    .main-photo {
+      position: relative;
+      width: 230px;
+      height: 230px;
+      margin-bottom: 35px;
+    }
+
+    .main-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      z-index: 2;
+      position: relative;
+    }
+
+    .main-photo::before {
+      content: "";
+      background-image: url('aro.webp');
+      background-size: cover;
+      background-position: center;
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      top: -15px;
+      left: -15px;
+      z-index: 1;
+    }
+
+    .titulo-banner {
+      width: 100%;
+      background-image: url('banda_ancha.webp');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-position: center;
+      padding: 60px 0;
+      text-align: center;
+      margin-bottom: 20px;
+      margin-top: 40px;
+    }
+
+    .titulo-banner h1,
+    .titulo-sub {
+      font-size: 3em;
+      margin: 0;
+      color: #b78946;
+      text-shadow: 0 0 10px rgba(183,137,70,0.6);
+    }
+
+    .hero h2, .hero p {
+      margin-top: 10px;
+      text-shadow: 0 0 10px rgba(183,137,70,0.6);
+    }
+
+    .content {
+      padding: 2rem;
+      max-width: 800px;
+      margin: auto;
+      position: relative;
+      z-index: 2;
+      color: #b78946;
+    }
+
+    .section {
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+
+    .marco-texto {
+      background-color: rgba(0, 0, 0, 0.5);
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(183,137,70,0.4);
+      display: inline-block;
+      max-width: 90%;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: space-around;
+      font-size: 2em;
+    }
+
+    .label {
+      font-size: 0.5em;
+    }
+
+    .button {
+      display: inline-block;
+      background: #b78946;
+      color: #000;
+      padding: 15px 30px;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      box-shadow: 0 0 10px rgba(183,137,70,0.6);
+      margin: 20px auto;
+    }
+
+    .photo-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px;
+    }
+
+    .photo-frame {
+      border: 4px solid #b78946;
+      box-shadow: 0 0 15px rgba(183,137,70,0.6);
+      width: 100%;
+      max-width: 250px;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      display: block;
+    }
+
+    .decoracion-centro {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url('0.png');
+      background-repeat: repeat;
+      background-position: center;
+      background-size: contain;
+      opacity: 0.15;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .decoracion-esquina {
+      position: fixed;
+      width: 150px;
+      height: 150px;
+      background-size: contain;
+      background-repeat: no-repeat;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .esquina-superior-izquierda {
+      top: 0;
+      right: 0;
+      background-image: url('00.png');
+    }
+
+    .esquina-inferior-derecha {
+      bottom: 0;
+      left: 0;
+      background-image: url('000.png');
+    }
+
+    .decoracion-extra-izq {
+      top: 0;
+      left: 0;
+      background-image: url('000.png');
+    }
+
+    .decoracion-extra-der {
+      bottom: 0;
+      right: 0;
+      background-image: url('00.png');
+    }
+
+    .input-nombre {
+      padding: 10px;
+      font-size: 1rem;
+      border-radius: 5px;
+      border: none;
+      margin-top: 15px;
+      width: 80%;
+      max-width: 400px;
+      text-align: center;
+    }
+
+    .espacio-imagen-adicional {
+      margin: 40px 0;
+      height: 200px;
+      width: 100%;
+      background-color: rgba(255, 255, 255, 0.05);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-style: italic;
+      color: #b78946;
+      font-size: 1.2rem;
+      border-radius: 10px;
+      box-shadow: inset 0 0 8px rgba(183,137,70,0.4);
+      margin-bottom: 50px;
+    }
+
+    .itinerario-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 20px 0;
+    }
+
+    .itinerario-item img {
+      height: 3em;
+      max-height: 90px;
+      width: auto;
+      background-color: rgba(183,137,70,0.3);
+      border-radius: 50%;
+      padding: 10px;
+      box-shadow: 0 0 10px rgba(183,137,70,0.6);
+    }
+
+    .itinerario-item .titulo-sub,
+    .marco-texto .titulo-sub {
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <!-- Fondo decorativo -->
+  <div class="decoracion-centro"></div>
+  <div class="decoracion-esquina esquina-superior-izquierda"></div>
+  <div class="decoracion-esquina esquina-inferior-derecha"></div>
+  <div class="decoracion-esquina decoracion-extra-izq"></div>
+  <div class="decoracion-esquina decoracion-extra-der"></div>
+
+  <!-- Sección principal -->
+  <section class="hero">
+    <div class="espacio-imagen-adicional" style="margin-bottom: 30px;">
+      <img src="n.png" alt="Imagen adicional" style="max-height: 100%; max-width: 100%; object-fit: contain;" />
+    </div>
+
+    <div class="main-photo">
+      <img src="3.jpeg" alt="Foto principal de Arizbeth">
+    </div>
+    <div class="titulo-banner">
+      <h1>Arizbeth Velázquez Velázquez</h1>
+    </div>
+
+    <p class="marco-texto" style="margin-top: 10px; margin-bottom: 30px;">
+      Será un sueño hecho realidad, y quiero que tú formes parte de este capítulo único en mi vida.
+    </p>
+  </section>
+
+  <div class="content">
+    <div class="section countdown marco-texto" id="countdown">
+      <div><span id="days">0</span><div class="label">Días</div></div>
+      <div><span id="hours">0</span><div class="label">Horas</div></div>
+      <div><span id="minutes">0</span><div class="label">Minutos</div></div>
+      <div><span id="seconds">0</span><div class="label">Segundos</div></div>
+    </div>
+
+    <div class="section">
+      <div class="marco-texto">
+        <h2><em>📅 28 de junio de 2025</em></h2>
+        <h2 class="titulo-sub">Padres</h2>
+        <p>Juan Manuel Bretón Espinosa & Catalina Flores Fortino</p>
+        <h2 class="titulo-sub">Padrinos</h2>
+        <p>Miriam Ramos Espinosa & Israel Muñoz Martínez</p>
+      </div>
+    </div>
+
+    <div class="section photo-gallery">
+      <div class="photo-frame"><img src="1.jpeg" alt="Arizbeth 1"></div>
+      <div class="photo-frame"><img src="2.jpeg" alt="Arizbeth 2"></div>
+      <div class="photo-frame"><img src="7.jpeg" alt="Arizbeth 3"></div>
+      <div class="photo-frame"><img src="4.jpeg" alt="Arizbeth 4"></div>
+    </div>
+
+    <div class="section">
+      <p class="marco-texto">No olvides presentar este pase en la entrada</p>
+      <input class="input-nombre" type="text" placeholder="Escribe tu nombre completo aquí...">
+      <br/>
+      <a class="button" href="https://wa.me/521XXXXXXXXXX?text=Hola%2C%20confirmo%20mi%20asistencia%20a%20los%20XV%20de%20Arizbeth%20Vel%C3%A1zquez%20Vel%C3%A1zquez">Confirmar Asistencia</a>
+    </div>
+
+    <!-- ITINERARIO -->
+    <div class="marco-texto">
+      <h2 class="titulo-sub">Itinerario</h2>
+
+      <div class="itinerario-item">
+        <span class="titulo-sub">MISA: 6:00 PM</span>
+        <img src="misa.png" alt="Misa">
+      </div>
+      <div class="itinerario-item">
+        <span class="titulo-sub">RECEPCIÓN: 7:00 PM</span>
+        <img src="recepcion.png" alt="Recepción">
+      </div>
+      <div class="itinerario-item">
+        <span class="titulo-sub">CENA: 9:00 PM</span>
+        <img src="cena.png" alt="Cena">
+      </div>
+      <div class="itinerario-item">
+        <span class="titulo-sub">VALS: 10:00 PM</span>
+        <img src="vals.png" alt="Vals">
+      </div>
+      <div class="itinerario-item">
+        <span class="titulo-sub">MAÑANITAS: 11:00 PM</span>
+        <img src="mananitas.png" alt="Mañanitas">
+      </div>
+      <div class="itinerario-item">
+        <span class="titulo-sub">FIN DEL EVENTO: 2:00 AM</span>
+        <img src="fin.png" alt="Fin">
+      </div>
+    </div>
+
+    <!-- UBICACIÓN -->
+    <div class="section">
+      <div class="marco-texto" style="text-align: center;">
+        <p class="titulo-sub" style="font-size: 20px;">
+          Acompáñanos a la ceremonia religiosa en:
+        </p>
+        <p>
+          <strong>Iglesia de San José Chapulco</strong>
+        </p>
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3762.2310793029016!2d-98.19173332418764!3d19.43809844102113!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85cfc14db2b39e0d%3A0x6fa26c46eb8e05f8!2sIglesia%20de%20San%20Jos%C3%A9%20Chapulco!5e0!3m2!1ses-419!2smx!4v1699999999999!5m2!1ses-419!2smx" 
+          width="100%" 
+          height="300" 
+          style="border:0; border-radius: 10px; box-shadow: 0 0 10px rgba(183,137,70,0.6);" 
+          allowfullscreen="" 
+          loading="lazy">
+        </iframe>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const eventDate = new Date("2025-06-28T00:00:00").getTime();
+    const countdown = () => {
+      const now = new Date().getTime();
+      const distance = eventDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerText = days;
+      document.getElementById("hours").innerText = hours;
+      document.getElementById("minutes").innerText = minutes;
+      document.getElementById("seconds").innerText = seconds;
+    };
+    setInterval(countdown, 1000);
+  </script>
+</body>
+</html>
